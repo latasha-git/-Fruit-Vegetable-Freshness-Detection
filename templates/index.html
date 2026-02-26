@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fruit Freshness Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🍎 Fruit & Vegetable Freshness Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if image_file %}
+        <div class="result">
+            <img src="{{ image_file }}" width="250">
+            <h2>{{ result }}</h2>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
